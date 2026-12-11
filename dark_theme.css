@@ -1,0 +1,508 @@
+/* --------------------------------------------------------------------------
+   Unified Dark Mode Overrides (Landing, Auth, and Interview Dashboard)
+   -------------------------------------------------------------------------- */
+html,
+body,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+.stApp {
+    background: #0B1120 !important;
+    background-color: #0B1120 !important;
+    color: #E2E8F0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Landing Page Dark Mode
+   -------------------------------------------------------------------------- */
+.ai-landing {
+    --ai-primary: #3B82F6;
+    --ai-primary-hover: #2563EB;
+    --ai-primary-active: #1D4ED8;
+    --ai-navy: #F8FAFC;
+    --ai-secondary-blue: #60A5FA;
+    --ai-light-blue: rgba(37, 99, 235, 0.16);
+    --ai-soft-surface: #0F172A;
+    --ai-white: #0B1120;
+    --ai-text: #E2E8F0;
+    --ai-text-muted: #94A3B8;
+    --ai-border: #1E293B;
+    --ai-border-strong: #334155;
+    --ai-success: #22C55E;
+    --ai-success-bg: rgba(22, 163, 74, 0.14);
+    --ai-success-border: rgba(34, 197, 94, 0.32);
+    --ai-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --ai-shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.45);
+    --ai-shadow-lg: 0 22px 50px -12px rgba(0, 0, 0, 0.6);
+    background-color: #0B1120;
+    color: #E2E8F0;
+}
+
+.ai-landing .ai-nav {
+    background-color: rgba(11, 17, 32, 0.90);
+    border-bottom-color: #1E293B;
+}
+
+.ai-landing .ai-mobile-toggle {
+    background-color: #111827;
+    border-color: #334155;
+    color: #F8FAFC;
+}
+
+.ai-landing .ai-mobile-drawer {
+    background-color: #0F172A;
+    border-bottom-color: #1E293B;
+}
+
+.ai-landing .ai-mobile-drawer .ai-nav-link {
+    border-bottom-color: #1E293B;
+}
+
+.ai-landing .ai-hero {
+    background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+}
+
+.ai-landing .ai-eyebrow {
+    background-color: rgba(37, 99, 235, 0.16);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #60A5FA;
+}
+
+.ai-landing .ai-btn-secondary {
+    background-color: #111827;
+    color: #E2E8F0 !important;
+    border-color: #334155;
+}
+
+.ai-landing .ai-btn-secondary:hover {
+    background-color: #1E293B;
+    border-color: #60A5FA;
+    color: #FFFFFF !important;
+}
+
+.ai-landing .ai-btn-demo {
+    background-color: rgba(37, 99, 235, 0.16);
+    color: #93C5FD !important;
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.ai-landing .ai-btn-demo:hover {
+    background-color: rgba(37, 99, 235, 0.28);
+    border-color: #60A5FA;
+    color: #FFFFFF !important;
+}
+
+.ai-landing .ai-user-pill {
+    background-color: #111827;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+.ai-landing .ai-mockup-window,
+.ai-landing .ai-scorecard-panel,
+.ai-landing .ai-problem-card,
+.ai-landing .ai-step-card,
+.ai-landing .ai-feature-card,
+.ai-landing .ai-value-point,
+.ai-landing .ai-benefit-card {
+    background-color: #111827;
+    border-color: #1E293B;
+}
+
+.ai-landing .ai-feature-card.ai-feature-highlight {
+    background: linear-gradient(180deg, #172554 0%, #111827 100%);
+    border-color: #1E40AF;
+}
+
+.ai-landing .ai-problem-card-mid {
+    background-color: #0F172A;
+    border-top-color: #3B82F6;
+}
+
+.ai-landing .ai-problem-card-dark-accent {
+    border-top-color: #60A5FA;
+}
+
+.ai-landing .ai-mockup-topbar,
+.ai-landing .ai-sc-header,
+.ai-landing .ai-mockup-profile-bar,
+.ai-landing .ai-mockup-score-footer,
+.ai-landing .ai-problem-visual,
+.ai-landing .ai-step-preview,
+.ai-landing .ai-skills-box,
+.ai-landing .ai-overall-score-card {
+    background-color: #0F172A;
+    border-color: #1E293B;
+}
+
+.ai-landing .ai-problem-card-mid .ai-problem-visual,
+.ai-landing .ai-chat-preview,
+.ai-landing .ai-eval-box,
+.ai-landing .ai-fake-field,
+.ai-landing .ai-upload-dropzone,
+.ai-landing .ai-mode-mini,
+.ai-landing .ai-mini-sc-row,
+.ai-landing .ai-mini-skill-chip,
+.ai-landing .ai-skill-tag,
+.ai-landing .ai-preview-pill {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #E2E8F0;
+}
+
+.ai-landing .ai-chat-badge-user,
+.ai-landing .ai-tag-neutral {
+    background-color: #334155;
+    color: #F1F5F9;
+}
+
+.ai-landing .ai-timer-pill,
+.ai-landing .ai-role-badge,
+.ai-landing .ai-tag-gap,
+.ai-landing .ai-project-box {
+    background-color: rgba(37, 99, 235, 0.16);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #93C5FD;
+}
+
+.ai-landing .ai-project-desc {
+    color: #CBD5E1;
+}
+
+.ai-landing .ai-progress-track {
+    background-color: #1E293B;
+}
+
+.ai-landing .ai-window-dots span {
+    background-color: #475569;
+}
+
+.ai-landing .ai-cta-banner {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #2563EB 100%);
+    border: 1px solid #1E40AF;
+}
+
+/* --------------------------------------------------------------------------
+   Auth Pages Dark Mode
+   -------------------------------------------------------------------------- */
+.ai-auth-nav {
+    background-color: rgba(11, 17, 32, 0.92) !important;
+    border-bottom-color: #1E293B !important;
+}
+
+.ai-auth-brand {
+    color: #F8FAFC !important;
+}
+
+.ai-auth-back-link {
+    color: #94A3B8 !important;
+}
+
+.ai-auth-back-link:hover {
+    color: #F8FAFC !important;
+    background-color: #1E293B !important;
+}
+
+.ai-auth-demo-pill {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.ai-auth-info-panel {
+    background-color: #0F172A !important;
+    border-color: #1E293B !important;
+}
+
+.ai-auth-info-title,
+.ai-auth-check-item,
+.ai-auth-card-title,
+.ai-session-name {
+    color: #F8FAFC !important;
+}
+
+.ai-auth-info-desc,
+.ai-auth-card-sub,
+.ai-auth-hr-text,
+.ai-auth-hint,
+.ai-auth-card-footer,
+.ai-session-email {
+    color: #94A3B8 !important;
+}
+
+.ai-auth-hr-box,
+.ai-session-box {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+}
+
+.st-key-auth_card {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+}
+
+.ai-auth-tabs {
+    background-color: #0F172A !important;
+    border: 1px solid #1E293B;
+}
+
+.ai-auth-tab {
+    color: #94A3B8 !important;
+}
+
+.ai-auth-tab.ai-active {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+}
+
+.st-key-auth_card label,
+.st-key-auth_card label p {
+    color: #E2E8F0 !important;
+}
+
+.st-key-auth_card [data-baseweb="input"],
+.st-key-auth_card [data-baseweb="base-input"] {
+    background-color: #0F172A !important;
+    border-color: #334155 !important;
+}
+
+.st-key-auth_card input {
+    background-color: #0F172A !important;
+    color: #F8FAFC !important;
+    -webkit-text-fill-color: #F8FAFC !important;
+}
+
+.st-key-auth_demo_btn button,
+.st-key-auth_demo_signup_btn button {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.st-key-auth_demo_btn button p,
+.st-key-auth_demo_signup_btn button p {
+    color: #93C5FD !important;
+}
+
+.ai-auth-divider::before,
+.ai-auth-divider::after {
+    background-color: #1E293B !important;
+}
+
+.ai-auth-card-footer {
+    border-top-color: #1E293B !important;
+}
+
+.ai-auth-alert-error {
+    background-color: rgba(239, 68, 68, 0.14) !important;
+    border-color: rgba(248, 113, 113, 0.35) !important;
+    color: #FCA5A5 !important;
+}
+
+.ai-auth-alert-info {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.ai-btn-link-secondary {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard Dark Mode
+   -------------------------------------------------------------------------- */
+.ai-dash-nav {
+    background-color: rgba(11, 17, 32, 0.94) !important;
+    border-bottom-color: #1E293B !important;
+}
+
+.ai-dash-brand,
+.ai-mac-title {
+    color: #F8FAFC !important;
+}
+
+.ai-dash-studio-badge {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.ai-dash-user-chip,
+.ai-dash-nav-btn,
+.ai-minutes-badge {
+    background-color: #111827 !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+}
+
+.ai-dash-nav-btn:hover {
+    background-color: #1E293B !important;
+    border-color: #60A5FA !important;
+    color: #FFFFFF !important;
+}
+
+.ai-dash-nav-btn-reset {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.ai-mac-header-card {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+}
+
+.ai-mac-subtitle,
+.ai-typing-row {
+    color: #94A3B8 !important;
+}
+
+.ai-mac-status-pill {
+    background-color: rgba(22, 163, 74, 0.15) !important;
+    border-color: rgba(34, 197, 94, 0.35) !important;
+    color: #4ADE80 !important;
+}
+
+.ai-step-strip {
+    border-top-color: #1E293B !important;
+}
+
+.ai-step-pill {
+    background-color: #0F172A !important;
+    border-color: #1E293B !important;
+    color: #94A3B8 !important;
+}
+
+.ai-step-pill.ai-step-done {
+    background-color: rgba(22, 163, 74, 0.15) !important;
+    border-color: rgba(34, 197, 94, 0.35) !important;
+    color: #4ADE80 !important;
+}
+
+.ai-step-pill.ai-step-active {
+    background-color: #2563EB !important;
+    border-color: #2563EB !important;
+    color: #FFFFFF !important;
+}
+
+[data-testid="stChatMessage"] {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+    color: #E2E8F0 !important;
+}
+
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li {
+    color: #E2E8F0 !important;
+}
+
+.ai-chat-sender {
+    color: #F8FAFC !important;
+}
+
+.ai-chat-sender-user {
+    color: #60A5FA !important;
+}
+
+.ai-chat-role-tag {
+    background-color: rgba(37, 99, 235, 0.16) !important;
+    border-color: rgba(59, 130, 246, 0.35) !important;
+    color: #93C5FD !important;
+}
+
+.st-key-dash_body h1,
+.st-key-dash_body h2,
+.st-key-dash_body h3,
+.st-key-dash_body p,
+.st-key-dash_body li,
+.st-key-dash_body label {
+    color: #E2E8F0 !important;
+}
+
+.st-key-dash_body [data-testid="stCaptionContainer"] p {
+    color: #94A3B8 !important;
+}
+
+.st-key-dash_body [data-testid="stBottom"] {
+    background: linear-gradient(180deg, rgba(11, 17, 32, 0) 0%, #0B1120 35%) !important;
+}
+
+[data-testid="stChatInput"] {
+    background-color: #111827 !important;
+    border-color: #334155 !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: #F8FAFC !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploader"] section {
+    background-color: #111827 !important;
+    border-color: #3B82F6 !important;
+    color: #E2E8F0 !important;
+}
+
+.st-key-dash_body [data-testid="stButton"] button[kind="secondary"],
+.st-key-dash_body [data-testid="stLinkButton"] a {
+    background-color: #111827 !important;
+    border-color: #334155 !important;
+    color: #E2E8F0 !important;
+}
+
+.st-key-dash_body [data-testid="stButton"] button[kind="secondary"]:hover,
+.st-key-dash_body [data-testid="stLinkButton"] a:hover {
+    background-color: #1E293B !important;
+    border-color: #60A5FA !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-dash_body [data-testid="stMetric"] {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+}
+
+.st-key-dash_body [data-testid="stMetricLabel"] p {
+    color: #94A3B8 !important;
+}
+
+.st-key-dash_body [data-testid="stMetricValue"] {
+    color: #F8FAFC !important;
+}
+
+.st-key-dash_body [data-testid="stExpander"] {
+    background-color: #111827 !important;
+    border-color: #1E293B !important;
+}
+
+.st-key-dash_body [data-testid="stExpander"] summary,
+.st-key-dash_body [data-testid="stExpander"] summary p {
+    color: #F8FAFC !important;
+}
+
+.st-key-dash_body textarea,
+.st-key-dash_body [data-baseweb="textarea"] {
+    background-color: #111827 !important;
+    color: #F8FAFC !important;
+    border-color: #334155 !important;
+}
+
+/* Native Streamlit Theme Toggle Pill (Auth & Dashboard) */
+.st-key-auth_theme_btn button,
+.st-key-dash_theme_btn button {
+    background-color: #111827 !important;
+    color: #E2E8F0 !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    font-size: 0.8125rem !important;
+    font-weight: 600 !important;
+    padding: 5px 12px !important;
+}
+
+.st-key-auth_theme_btn button:hover,
+.st-key-dash_theme_btn button:hover {
+    background-color: #1E293B !important;
+    border-color: #60A5FA !important;
+    color: #FFFFFF !important;
+}
