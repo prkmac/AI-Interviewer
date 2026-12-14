@@ -1,10 +1,31 @@
 import os
+from pathlib import Path
+import re
 from dotenv import load_dotenv
 from pypdf import PdfReader
 import streamlit as st
 
-# Load environment variables from .env once when the app starts.
-load_dotenv()
+ENV_PATH = Path(__file__).with_name(".env")
+MAX_RESUME_PAGES = 6
+
+RESUME_SECTION_PATTERN = re.compile(
+    r"\b("
+    r"education|experience|work history|employment|skills|technical skills|"
+    r"projects|internship|internships|certifications|certificates|"
+    r"achievements|summary|objective|profile|qualifications|"
+    r"bachelor|master|b\.?tech|m\.?tech|b\.?sc|m\.?sc|bca|mca|"
+    r"university|college|cgpa|gpa|languages|tools|frameworks"
+    r")\b",
+    re.IGNORECASE,
+)
+CONTACT_PATTERNS = (
+    re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+"),
+    re.compile(r"\+?\d[\d\s\-()]{7,}\d"),
+    re.compile(r"(linkedin\.com|github\.com)", re.IGNORECASE),
+)
+
+# Load environment variables from the project's .env once when the app starts.
+load_dotenv(dotenv_path=ENV_PATH)
 
 # Exact friendly error and notice messages from section 11 of the PRD.
 ERRORS = {
@@ -22,6 +43,8 @@ ERRORS = {
     "E12": "I couldn't get the interview transcript. Please wait a few seconds and click Try again, or use Text mode.",
     "E13": "I didn't hear any answers in the interview. You can try the video interview again or use Text mode.",
     "E14": "Please answer at least one question before submitting.",
+    "E15": "This PDF has too many pages to be a resume. Please upload a resume of up to 6 pages.",
+    "E16": "This file does not look like a resume. Please upload a valid resume containing your skills, education, projects, or experience.",
     "UNEXPECTED": "Something went wrong. Please click Start over and try again.",
 }
 
@@ -29,6 +52,9 @@ ERRORS = {
 # Find a secret API key from .env first, or from Streamlit secrets when deployed.
 def get_key(name):
     value = (os.getenv(name) or "").strip()
+    if not value:
+        load_dotenv(dotenv_path=ENV_PATH, override=True)
+        value = (os.getenv(name) or "").strip()
     if not value:
         try:
             value = str(st.secrets[name]).strip()
@@ -38,6 +64,17 @@ def get_key(name):
     if not value:
         raise Exception(ERRORS["E6"].format(KEY_NAME=name))
     return value
+
+
+# Check whether extracted PDF text looks like a candidate resume rather than an unrelated document.
+def validate_resume_text(text):
+    section_hits = {m.group(1).lower() for m in RESUME_SECTION_PATTERN.finditer(text)}
+    contact_hits = sum(1 for pat in CONTACT_PATTERNS if pat.search(text))
+    if len(section_hits) >= 2:
+        return
+    if len(section_hits) >= 1 and contact_hits >= 1:
+        return
+    raise Exception(ERRORS["E16"])
 
 
 # Read all text from an uploaded PDF resume in memory and return up to 6,000 characters.
@@ -53,13 +90,19 @@ def read_resume(uploaded_file):
         reader = PdfReader(uploaded_file)
         if reader.is_encrypted:
             raise Exception(ERRORS["E5"])
-        pages = [page.extract_text() or "" for page in reader.pages]
+        page_count = len(reader.pages)
+        pages = [page.extract_text() or "" for page in reader.pages[:MAX_RESUME_PAGES]]
     except Exception:
         raise Exception(ERRORS["E5"])
+
+    if page_count > MAX_RESUME_PAGES:
+        raise Exception(ERRORS["E15"])
 
     text = "\n\n".join(pages).strip()
     if len(text) < 100:
         raise Exception(ERRORS["E4"])
+
+    validate_resume_text(text)
 
     # Keep only the first 6,000 characters so AI calls stay fast.
     return text[:6000]

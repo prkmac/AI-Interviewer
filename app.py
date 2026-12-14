@@ -12,6 +12,7 @@ from dashboard_ui import (
     render_mac_header,
 )
 from landing import render_landing_page
+from roles import format_allowed_roles, resolve_role
 from utils import ERRORS, clean_one_line, is_missing_key_error, read_resume
 
 KNOWN_FRIENDLY_ERRORS = set(ERRORS.values())
@@ -78,7 +79,13 @@ def show_name_screen():
     st.session_state["name"] = name
     st.session_state["chat"].append({"who": "user", "text": name})
     st.session_state["chat"].append(
-        {"who": "assistant", "text": f"Nice to meet you, {name}! Which role are you applying for?"}
+        {
+            "who": "assistant",
+            "text": (
+                f"Nice to meet you, {name}! Which role are you applying for? "
+                f"Available roles: {format_allowed_roles()}."
+            ),
+        }
     )
     st.session_state["typing_pending"] = 1
     st.session_state["step"] = "role"
@@ -89,14 +96,23 @@ def show_name_screen():
 def show_role_screen():
     show_header()
     show_chat_history()
-    st.caption("For example: AI Engineer, Software Developer")
-    user_input = st.chat_input("Type the role, for example AI Engineer")
+    allowed_list = format_allowed_roles()
+    st.caption(f"Available roles: {allowed_list}")
+    user_input = st.chat_input("Type one of the available roles (e.g., Data Scientist, ML Engineer)")
     if user_input is None:
         return
 
-    role = clean_one_line(user_input, 60)
-    if not role:
+    raw_role = clean_one_line(user_input, 60)
+    if not raw_role:
         st.error(ERRORS["E2"])
+        return
+
+    role = resolve_role(raw_role)
+    if not role:
+        st.warning(
+            f"Sorry, please choose one of the given roles: {allowed_list}.",
+            icon=":material/warning:",
+        )
         return
 
     st.session_state["role"] = role
@@ -156,13 +172,15 @@ def show_resume_screen():
             with st.spinner("Reading your resume..."):
                 st.session_state["resume_text"] = read_resume(uploaded_file)
         except Exception as err:
+            st.session_state["resume_text"] = ""
             st.error(friendly_error(err))
             return
         _run_question_step()
 
-    if st.session_state.get("question_error"):
-        st.error(st.session_state["question_error"])
-        if st.button("Try again", icon=":material/refresh:"):
+    question_error = st.session_state.get("question_error")
+    if question_error:
+        st.error(question_error)
+        if question_error != ERRORS["E16"] and st.button("Try again", icon=":material/refresh:"):
             st.session_state.pop("question_error", None)
             _run_question_step()
 

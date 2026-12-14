@@ -438,9 +438,130 @@ body,
     color: #F8FAFC !important;
 }
 
-.st-key-dash_body [data-testid="stFileUploader"] section {
+.st-key-dash_body [data-testid="stFileUploader"] section,
+.st-key-dash_body [data-testid="stFileUploaderDropzone"] {
     background-color: #111827 !important;
     border-color: #3B82F6 !important;
+    color: #E2E8F0 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzoneInstructions"],
+.st-key-dash_body [data-testid="stFileUploaderDropzoneInstructions"] span,
+.st-key-dash_body [data-testid="stFileUploaderDropzoneInstructions"] div {
+    color: #E2E8F0 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzoneInstructions"] small {
+    color: #94A3B8 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzone"] svg {
+    color: #60A5FA !important;
+    fill: #60A5FA !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzone"] button {
+    background-color: #1E293B !important;
+    color: #F8FAFC !important;
+    border: 1px solid #334155 !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzone"] button:hover {
+    background-color: #2563EB !important;
+    border-color: #3B82F6 !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDropzone"] button svg {
+    color: currentColor !important;
+    fill: currentColor !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderFile"],
+.st-key-dash_body [data-testid="stFileUploaderFileName"] {
+    color: #F1F5F9 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderFile"] small {
+    color: #94A3B8 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDeleteBtn"] button {
+    color: #94A3B8 !important;
+}
+
+.st-key-dash_body [data-testid="stFileUploaderDeleteBtn"] button:hover {
+    color: #F87171 !important;
+}
+
+/* Native Streamlit Alerts (st.error, st.warning, st.info, st.success) */
+.st-key-dash_body [data-testid="stAlertContainer"] {
+    background-color: #1E293B !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    color: #F8FAFC !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
+    background-color: rgba(220, 38, 38, 0.16) !important;
+    border-color: rgba(248, 113, 113, 0.45) !important;
+    color: #FECACA !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) p,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) span,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) svg {
+    color: #FECACA !important;
+    fill: #FECACA !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) {
+    background-color: rgba(217, 119, 6, 0.16) !important;
+    border-color: rgba(251, 191, 36, 0.45) !important;
+    color: #FDE68A !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) p,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) span,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) svg {
+    color: #FDE68A !important;
+    fill: #FDE68A !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+    background-color: rgba(37, 99, 235, 0.18) !important;
+    border-color: rgba(96, 165, 250, 0.45) !important;
+    color: #BFDBFE !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) p,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) span,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) svg {
+    color: #BFDBFE !important;
+    fill: #BFDBFE !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) {
+    background-color: rgba(22, 163, 74, 0.16) !important;
+    border-color: rgba(74, 222, 128, 0.45) !important;
+    color: #BBF7D0 !important;
+}
+
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) p,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) span,
+.st-key-dash_body [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) svg {
+    color: #BBF7D0 !important;
+    fill: #BBF7D0 !important;
+}
+
+.st-key-dash_body [data-testid="stButton"] button[kind="primary"]:disabled {
+    background-color: rgba(37, 99, 235, 0.35) !important;
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.st-key-dash_body [data-testid="stSpinner"] p {
     color: #E2E8F0 !important;
 }
 
